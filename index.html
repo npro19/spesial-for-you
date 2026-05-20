@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>just spesial for you</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+/* BACKGROUND */
+
+#background{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:url('background.jpg');
+    background-size:cover;
+    background-position:center;
+
+    z-index:-2;
+}
+
+/* OVERLAY */
+
+#overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.15);
+
+    z-index:-1;
+}
+
+/* GAMBAR */
+
+#mainImage{
+    width:100vw;
+    height:100vh;
+
+    object-fit:contain;
+
+    background:black;
+
+    display:none;
+}
+
+/* MENU */
+
+.menu{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+
+    width:85%;
+    max-width:420px;
+}
+
+/* TOMBOL */
+
+.btn{
+
+    background:transparent;
+
+    color:white;
+
+    min-height:60px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:10px;
+
+    border-radius:14px;
+
+    border:2px solid rgba(255,255,255,0.35);
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+    -webkit-tap-highlight-color:transparent;
+
+    outline:none;
+
+    user-select:none;
+}
+
+.btn:hover{
+
+    border-color:purple;
+}
+
+.btn:active{
+
+    background:transparent;
+
+    border-color:#E4CCFF;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    .menu{
+        width:90%;
+        gap:10px;
+    }
+
+    .btn{
+        min-height:55px;
+        font-size:14px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+
+<div id="background"></div>
+<div id="overlay"></div>
+
+<!-- MENU -->
+
+<div class="menu">
+
+<div class="btn"
+onclick="showContent('gambar1.jpg','musik1.mp3')">
+sebelum bobo baca ini sayang!
+</div>
+
+<div class="btn"
+onclick="showContent('gambar2.jpg','musik2.mp3')">
+terus kalo betmut baca ini sayang!
+</div>
+
+<div class="btn"
+onclick="showContent('gambar3.jpg','musik3.mp3')">
+kalo cape pencet ini ya sayang!
+</div>
+
+<div class="btn"
+onclick="showContent('gambar4.jpg','musik4.mp3')">
+cie kangen nih, pencet ini dong sayang:>
+</div>
+
+<div class="btn"
+onclick="showContent('gambar5.jpg','musik5.mp3')">
+oke cukup tau kalo kamu pencet ini.
+</div>
+
+<div class="btn"
+onclick="showContent('gambar6.jpg','musik6.mp3')">
+utututu baca ini ya sayang kalo lagi sedih
+</div>
+
+<div class="btn"
+onclick="showContent('gambar7.jpg','musik7.mp3')">
+baca ini dong buat kamu yang lagi marah
+</div>
+
+<div class="btn"
+onclick="showContent('gambar8.jpg','musik8.mp3')">
+baca ini ya sayang kalo kamu ngerasa gagal
+</div>
+
+<div class="btn"
+onclick="showContent('gambar9.jpg','musik9.mp3')">
+klinik mini buat kamu yang lagi kurang sehat
+</div>
+
+<div class="btn"
+onclick="showContent('gambar10.jpg','musik10.mp3')">
+baca ini ya sayang kalo kamu lagi ovt
+</div>
+
+</div>
+
+<!-- GAMBAR -->
+
+<img id="mainImage" src="">
+
+<!-- AUDIO -->
+
+<audio id="bgm" loop></audio>
+
+<script>
+
+function showContent(image, music){
+
+    // SIMPAN HISTORY
+    history.pushState({ page: 1 }, "", "");
+
+    // HILANGKAN MENU
+    document.querySelector(".menu").style.display = "none";
+
+    // TAMPILKAN GAMBAR
+    let img = document.getElementById("mainImage");
+
+    img.style.display = "block";
+
+    img.src = image;
+
+    // PLAY AUDIO
+    let bgm = document.getElementById("bgm");
+
+    bgm.src = music;
+
+    bgm.play().catch(()=>{});
+}
+
+// TOMBOL BACK HP
+window.onpopstate = function(){
+
+    // TAMPILKAN MENU
+    document.querySelector(".menu").style.display = "grid";
+
+    // HILANGKAN GAMBAR
+    document.getElementById("mainImage").style.display = "none";
+
+    // STOP AUDIO
+    let bgm = document.getElementById("bgm");
+
+    bgm.pause();
+
+    bgm.currentTime = 0;
+}
+
+</script>
+
+</body>
+</html>
